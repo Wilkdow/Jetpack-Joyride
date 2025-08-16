@@ -14,11 +14,13 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody2D rb;
     PlayerControls inputActions;
+    ParticleSystem jetpackParticle;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         inputActions = new PlayerControls();
+        jetpackParticle = GetComponentInChildren<ParticleSystem>();
     }
 
     private void OnEnable()
@@ -39,6 +41,12 @@ public class PlayerMovement : MonoBehaviour
         ClampVelocity();
     }
 
+    void ParticleActivator(bool T, ParticleSystem ps)
+    {
+        if (T && !ps.isEmitting) ps.Play();
+        else ps.Stop();
+    }
+
     private void Action()
     {
         if (actionPressed && inputActions.Player.enabled)
@@ -57,10 +65,12 @@ public class PlayerMovement : MonoBehaviour
     public void ActionPerfomed(InputAction.CallbackContext context)
     {
         actionPressed = true;
+        ParticleActivator(actionPressed, jetpackParticle);
     }
 
     private void ActionCanceled(InputAction.CallbackContext context)
     {
         actionPressed = false;
+        ParticleActivator(actionPressed, jetpackParticle);
     }
 }
