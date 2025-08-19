@@ -15,7 +15,6 @@ public class FloorMovement : MonoBehaviour
         {
             if (t.gameObject.TryGetComponent(out SpriteRenderer a))
             {
-                Debug.Log(t.name);
                 floorsgmobjs.Add(t.gameObject);
             }
         }
