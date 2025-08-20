@@ -362,7 +362,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obstacleSpeed: 10
   posLimit: -10
-  startPos: 10
   distanceYAxis: 3
 --- !u!1 &519420028
 GameObject:
@@ -890,6 +889,10 @@ PrefabInstance:
     - target: {fileID: 2407212329878509653, guid: 35ece79fde2fa514b90ff743b17d34ae, type: 3}
       propertyPath: m_Name
       value: Floor
+      objectReference: {fileID: 0}
+    - target: {fileID: 3504786133548531162, guid: 35ece79fde2fa514b90ff743b17d34ae, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7161966958672160354, guid: 35ece79fde2fa514b90ff743b17d34ae, type: 3}
       propertyPath: m_LocalPosition.x

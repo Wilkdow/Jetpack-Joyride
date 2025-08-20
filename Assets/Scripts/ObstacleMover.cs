@@ -8,17 +8,19 @@ public class ObstacleMover : MonoBehaviour
 {
     [SerializeField] float obstacleSpeed = 10;
     [SerializeField] float posLimit = -10;
-    [SerializeField] float startPos = 10;
     [SerializeField] float distanceYAxis = 3f;
 
+    float divider;
+    Transform startPos;
+    
     ObstacleHandler oh;
     
-    List<GameObject> obstacles = new List<GameObject>();
+    GameObject[] obstacles;
 
     private void Awake()
     {
         oh = GetComponentInParent<ObstacleHandler>(true);
-        GetChildren(transform, obstacles);
+        obstacles = GetChildren(transform);
     }
 
     private void Start()
@@ -28,20 +30,29 @@ public class ObstacleMover : MonoBehaviour
 
     private void Update()
     {
-        RestartPos();
+        RestartsPos(obstacles);
     }
 
-    private void RestartPos()
+    void RestartsPos(GameObject[] array)
     {
-        foreach (GameObject obstacle in obstacles)
+        for (int i = 0; i < array.Length; i++)
         {
-            Vector3 pos = obstacle.transform.position;
+            Vector2 pos = array[i].transform.position;
             if (pos.x <= posLimit)
             {
-                obstacle.transform.position = new Vector3(startPos, pos.y);
-                RandomizePos(obstacle);
+                float posRest = GetPosRestart(array, array[i]);
+                array[i].transform.position = new Vector3(posRest, pos.y);
+                RandomizePos(array[i]);
             }
         }
+    }
+    
+    float GetPosRestart(GameObject[] array, GameObject obj)
+    {
+        float pos = startPos.position.x;
+        startPos = obj.transform;
+        return pos + divider;
+
     }
 
     void RandomizePos(GameObject obs)
@@ -50,18 +61,25 @@ public class ObstacleMover : MonoBehaviour
         obs.transform.position = new Vector3(obs.transform.position.x, randomNum + transform.position.y);
     }
 
-    void GetChildren(Transform t, List<GameObject> list)
+    GameObject[] GetChildren(Transform t)
     {
+        GameObject[] array = new GameObject[t.childCount];
+        int i = 0;
         foreach (Transform children in t)
         {
             children.TryGetComponent<Rigidbody2D>(out Rigidbody2D component);
-            if (component != null)  list.Add(component.gameObject);
+            if (component != null)
+            {
+                array[i] = component.gameObject; ++i;
+            }
         }
+        return array[0..i];
     }
 
     void StartMovingObstacles()
     {
-        startPos = obstacles[obstacles.Count - 1].transform.position.x;
+        startPos = obstacles[obstacles.Length - 1].transform;
+        divider = (obstacles[obstacles.Length - 1].transform.position.x - obstacles[0].transform.position.x) / (obstacles.Length - 1);
         foreach (GameObject obstacle in  obstacles)
         {
             obstacle.GetComponent<Rigidbody2D>().velocity = Vector2.left * obstacleSpeed;

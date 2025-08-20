@@ -5,12 +5,11 @@ using UnityEngine;
 
 public class ObstacleHandler : MonoBehaviour
 {
-
-    List<GameObject> obstacles = new List<GameObject>();
+    GameObject[] obstacles;
 
     private void Awake()
     {
-        GetChildren(transform, obstacles);
+        obstacles = GetChildren(transform);
     }
 
     private void OnEnable()
@@ -18,30 +17,34 @@ public class ObstacleHandler : MonoBehaviour
         ActivateObstacleGroup(obstacles);
     }
 
-    void GetChildren(Transform t, List<GameObject> list)
+    GameObject[] GetChildren(Transform t)
     {
+        GameObject[] array = new GameObject[t.childCount];
+        int i = 0;
         foreach (Transform children in t)
         {
-            list.Add(children.gameObject);
+            array[i] = children.gameObject;
+            i++;
+        }
+        return array[0..i];
+    }
+
+    public void ActivateObstacleGroup(GameObject[] array)
+    {
+        int randomNum = Convert.ToInt32(UnityEngine.Random.value * (array.Length - 1));
+        for (int j = 0; j < array.Length; j++)
+        {
+            if (j != randomNum) array[j].SetActive(false);
+            else array[j].SetActive(true);
         }
     }
 
-    public void ActivateObstacleGroup(List<GameObject> list)
+    void ActivateObstacleGroup(GameObject[] array, int i)
     {
-        int randomNum = Convert.ToInt32(UnityEngine.Random.value * (list.Count - 1));
-        for (int j = 0; j < list.Count; j++)
+        for (int j = 0; j < array.Length; j++)
         {
-            if (j != randomNum) list[j].SetActive(false);
-            else list[j].SetActive(true);
-        }
-    }
-
-    void ActivateObstacleGroup(List<GameObject> list, int i)
-    {
-        for (int j = 0; j < list.Count; j++)
-        {
-            if (j != i) list[j].SetActive(false);
-            else list[j].SetActive(true);
+            if (j != i) array[j].SetActive(false);
+            else array[j].SetActive(true);
         }
     }
 }
